@@ -2,7 +2,24 @@
 
 ## 当前阶段
 
-**v0.2 minimal WebUI File-Based MVP 已完成（基于 v0.1 no-WebUI 核心引擎）。** 在不改动核心计算规则的前提下，新增 React + Vite + Ant Design 文件上传 WebUI：上传 .json / .csv / .xlsx → 调用既有解析器 / 校验器 / 计算引擎 → 展示汇总、校验消息、市场价来源、分项表、系数链、Markdown 预览；并支持 Markdown / CSV / xlsx 下载。核心 tsc build 与 304 个 vitest 用例继续全部通过；`npm run build:web`（Vite）成功生成 `dist-web/`。
+**v0.3 manual-entry WebUI MVP 已完成（基于 v0.1 no-WebUI 核心引擎）。** 在保留 v0.2 文件上传 WebUI 的前提下，新增「手动测算」导航条目与 `ManualEntryPage`：宗地基础信息 / 市场价格 / 市场价来源元数据 / 可增删改的建筑分项表 / 执行测算。点「执行测算」时表单组装的 `DemoNewSupplyFile` 直接调用既有 `calculateNewSupplyLandPrice`；结果页复用 v0.2 的 `ResultView`（汇总 / 校验 / 市场价来源 / 分项表 / 系数链 / Markdown 预览 / 下载）。核心计算规则零改动；既有 304 个 vitest 用例继续全过；`npm run build:web` 成功。
+
+## 已完成
+
+- **本轮新增（v0.3 manual-entry WebUI MVP）**：
+  - 新增 `src/ui/components/ManualEntryPage.tsx`：
+    - 4 张表单卡片（宗地基础信息 / 市场价格 / 来源元数据 / 建筑面积分项）。
+    - 分项表支持 `add` / `delete` / `edit`，覆盖字段：buildingType / gfa / landTermYears / propertyCondition / isGovernmentOwned / isUnderground / commercialFloor / undergroundType / isAffordableHousing / affordableHousingType / isIndustryOriented / industryProjectType / isSupportingFacility / supportingFacilityType / isCapacityIncrease / applicablePriceType / remark / id。
+    - 默认值：1 个住宅分项 10000 ㎡ / 70 年 / 允许分割转让 / 10000 ㎡ 用地 / 30000 ㎡ 总建筑面积 / 住宅市场价 25000 元/㎡。
+    - 「执行测算」按钮触发：装配 `DemoNewSupplyFile` → 调既有 `calculateNewSupplyLandPrice` → `ResultView` 渲染。
+  - 新增 `src/ui/adapters/runNewSupplyInput.ts`（浏览器侧桥接；零规则复制）。
+  - 抽出 `src/ui/adapters/buildInlineMarkdown.ts`（共享 inline Markdown 渲染；被文件上传 + 手动测算两路径复用）。
+  - `src/ui/App.tsx` 顶部新增 AntD `Menu` 导航：「文件测算」/「手动测算」；保留 v0.2 文件上传路径不变。
+- 验收：`npm run build` clean；`npm test` 18 文件 304 用例全过；`npm run build:web` 成功（`dist-web/` 单一 chunk ~2.05 MB / gzip ~619 KB）。
+- **v0.2 文档**：新增 `docs/WEBUI_USAGE.md`（启动、上传、4 个示例测试、结果标签页、下载、故障排除）+ `README.md` WebUI 章节。
+- 验收：`npm run build` clean；`npm test` 18 文件 304 用例全过；`npm run build:web` 成功（`dist-web/index.html` + 单一 chunk ~2 MB / gzip ~600 KB，含 AntD + react + exceljs；体积优化为下一轮待办）。
+- `MarketPriceSet` 官方来源元数据字段（marketPriceSource / marketPriceYear / valuationDate / effectiveDate / standardParcelCode / benchmarkZoneCode / officialQueryUrl / priceSourceRemark）已在 `src/types/market-price.ts` 定义，Markdown 导出（84–91 行）、xlsx 导出（59–66 行）、运行时校验（843–899 行）全部接入。
+- **v0.1 收尾**：修复 `validate.ts` info 级消息误判为 blocking 的 bug（`errors.length === 0` → `hasBlockingErrors()`），304 测试全部通过；新增 `RELEASE_NOTES.md`。
 
 按本轮任务要求：
 - 核心引擎零改动（仅一处：`src/demo/input.ts` 把 `loadDemoFile` 拆到 `src/demo/load-node.ts`，以避免 Web bundle 引入 `node:fs`；CLI / vitest / 测试 barrel re-export 不变）。
