@@ -1,0 +1,61 @@
+{
+  "calculationType": "change-premium",
+  "input": {
+    "parcelBefore": {
+      "projectName": "示例-变更补缴",
+      "parcelId": "DEMO-CP-001",
+      "landArea": 8000,
+      "supplyMethod": "招拍挂",
+      "calculationType": "变更补缴",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "普通项目",
+      "totalGfa": 30000,
+      "governmentOwnedGfa": 0
+    },
+    "parcelAfter": {
+      "projectName": "示例-变更补缴",
+      "parcelId": "DEMO-CP-001",
+      "landArea": 8000,
+      "supplyMethod": "招拍挂",
+      "calculationType": "变更补缴",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "普通项目",
+      "totalGfa": 30000,
+      "governmentOwnedGfa": 0
+    },
+    "prices": {
+      "industrial": 3000,
+      "priceSource": "示例数据",
+      "priceDate": "2026-06-17",
+      "marketPriceSource": "深圳市自然资源局",
+      "marketPriceYear": "2026",
+      "valuationDate": "2026-04-01",
+      "effectiveDate": "2026-07-01",
+      "standardParcelCode": "SZ-2026-001"
+    },
+    "itemsBefore": [
+      {
+        "id": "b1",
+        "buildingType": "厂房",
+        "gfa": 10000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      }
+    ],
+    "itemsAfter": [
+      {
+        "id": "a1",
+        "buildingType": "厂房",
+        "gfa": 20000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      }
+    ]
+  }
+}

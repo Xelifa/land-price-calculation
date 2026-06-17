@@ -1,0 +1,72 @@
+{
+  "calculationType": "new-supply",
+  "input": {
+    "parcel": {
+      "projectName": "示例-新供应土地",
+      "parcelId": "DEMO-NS-001",
+      "landArea": 10000,
+      "supplyMethod": "招拍挂",
+      "calculationType": "新供应土地",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "普通项目",
+      "totalGfa": 35000,
+      "governmentOwnedGfa": 5000
+    },
+    "prices": {
+      "industrial": 3000,
+      "residential": 20000,
+      "commercial": 30000,
+      "office": 10000,
+      "priceSource": "示例数据",
+      "priceDate": "2026-06-17",
+      "marketPriceSource": "深圳市自然资源局",
+      "marketPriceYear": "2026",
+      "valuationDate": "2026-04-01",
+      "effectiveDate": "2026-07-01",
+      "standardParcelCode": "SZ-2026-001",
+      "benchmarkZoneCode": "B-NS-01",
+      "officialQueryUrl": "https://example.gov.cn/standard-price-query?code=SZ-2026-001",
+      "priceSourceRemark": "本宗地按工业 30% + 商业 70% 加权综合。"
+    },
+    "items": [
+      {
+        "id": "factory-1",
+        "buildingType": "厂房",
+        "gfa": 20000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      },
+      {
+        "id": "dorm-1",
+        "buildingType": "宿舍",
+        "gfa": 5000,
+        "landTermYears": 70,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      },
+      {
+        "id": "gov-1",
+        "buildingType": "住宅",
+        "gfa": 5000,
+        "landTermYears": 70,
+        "propertyCondition": "允许分割转让",
+        "isGovernmentOwned": true,
+        "isUnderground": false
+      },
+      {
+        "id": "shop-1",
+        "buildingType": "商业",
+        "gfa": 3000,
+        "landTermYears": 40,
+        "propertyCondition": "允许分割转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false,
+        "commercialFloor": "第二层商业"
+      }
+    ]
+  }
+}

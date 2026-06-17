@@ -1,0 +1,34 @@
+{
+  "calculationType": "lease-rent",
+  "input": {
+    "parcel": {
+      "projectName": "示例-重点产业项目租赁",
+      "parcelId": "LEASE-001",
+      "landArea": 10000,
+      "supplyMethod": "租赁",
+      "calculationType": "租赁用地年租金",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "重点产业项目",
+      "totalGfa": 20000
+    },
+    "prices": {
+      "industrial": 3000,
+      "priceSource": "示例数据",
+      "priceDate": "2026-06-17"
+    },
+    "items": [
+      {
+        "id": "factory-1",
+        "buildingType": "厂房",
+        "gfa": 20000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false,
+        "isIndustryOriented": true,
+        "industryProjectType": "重点产业项目-联合申请"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "calculationType": "batch",
+  "items": [
+    {
+      "title": "案例1：单一厂房新供应",
+      "calculationType": "new-supply",
+      "input": {
+        "parcel": {
+          "projectName": "示例-厂房新供应",
+          "parcelId": "BATCH-001",
+          "landArea": 10000,
+          "supplyMethod": "招拍挂",
+          "calculationType": "新供应土地",
+          "calculationDate": "2026-06-17",
+          "mainLandUse": "工业",
+          "projectType": "普通项目",
+          "totalGfa": 20000
+        },
+        "prices": {
+          "industrial": 3000,
+          "priceSource": "示例数据",
+          "priceDate": "2026-06-17"
+        },
+        "items": [
+          {
+            "id": "factory-1",
+            "buildingType": "厂房",
+            "gfa": 20000,
+            "landTermYears": 30,
+            "propertyCondition": "不得转让",
+            "isGovernmentOwned": false,
+            "isUnderground": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "案例2：住宅允许分割转让",
+      "calculationType": "new-supply",
+      "input": {
+        "parcel": {
+          "projectName": "示例-住宅新供应",
+          "parcelId": "BATCH-002",
+          "landArea": 8000,
+          "supplyMethod": "招拍挂",
+          "calculationType": "新供应土地",
+          "calculationDate": "2026-06-17",
+          "mainLandUse": "住宅",
+          "projectType": "普通项目",
+          "totalGfa": 10000
+        },
+        "prices": {
+          "residential": 20000,
+          "priceSource": "示例数据",
+          "priceDate": "2026-06-17"
+        },
+        "items": [
+          {
+            "id": "home-1",
+            "buildingType": "住宅",
+            "gfa": 10000,
+            "landTermYears": 70,
+            "propertyCondition": "允许分割转让",
+            "isGovernmentOwned": false,
+            "isUnderground": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "案例3：厂房扩建变更补缴",
+      "calculationType": "change-premium",
+      "input": {
+        "parcelBefore": {
+          "projectName": "示例-厂房扩建",
+          "parcelId": "BATCH-003",
+          "landArea": 8000,
+          "supplyMethod": "招拍挂",
+          "calculationType": "变更补缴",
+          "calculationDate": "2026-06-17",
+          "mainLandUse": "工业",
+          "projectType": "普通项目",
+          "totalGfa": 10000
+        },
+        "parcelAfter": {
+          "projectName": "示例-厂房扩建",
+          "parcelId": "BATCH-003",
+          "landArea": 8000,
+          "supplyMethod": "招拍挂",
+          "calculationType": "变更补缴",
+          "calculationDate": "2026-06-17",
+          "mainLandUse": "工业",
+          "projectType": "普通项目",
+          "totalGfa": 20000
+        },
+        "prices": {
+          "industrial": 3000,
+          "priceSource": "示例数据",
+          "priceDate": "2026-06-17"
+        },
+        "itemsBefore": [
+          {
+            "id": "b1",
+            "buildingType": "厂房",
+            "gfa": 10000,
+            "landTermYears": 30,
+            "propertyCondition": "不得转让",
+            "isGovernmentOwned": false,
+            "isUnderground": false
+          }
+        ],
+        "itemsAfter": [
+          {
+            "id": "a1",
+            "buildingType": "厂房",
+            "gfa": 20000,
+            "landTermYears": 30,
+            "propertyCondition": "不得转让",
+            "isGovernmentOwned": false,
+            "isUnderground": false
+          }
+        ]
+      }
+    }
+  ]
+}

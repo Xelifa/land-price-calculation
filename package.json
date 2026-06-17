@@ -1,0 +1,32 @@
+{
+  "name": "shenzhen-land-price-calculation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "深圳市地价测算可视化工具 — TypeScript core",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:new-supply": "tsx src/demo/runner.ts examples/new-supply.sample.json",
+    "demo:change-premium": "tsx src/demo/runner.ts examples/change-premium.sample.json",
+    "demo:batch": "tsx src/demo/runner.ts examples/batch.sample.json",
+    "demo:csv-new-supply": "tsx src/demo/runner.ts examples/new-supply.template.csv --out examples/new-supply.template.out.csv",
+    "demo:xlsx-new-supply": "tsx src/demo/runner.ts examples/new-supply.template.xlsx --out examples/new-supply.template.out.xlsx",
+    "demo:excess-gfa": "tsx src/demo/runner.ts examples/excess-gfa.sample.json",
+    "demo:temporary-use": "tsx src/demo/runner.ts examples/temporary-use.sample.json",
+    "demo:short-term-lease": "tsx src/demo/runner.ts examples/short-term-lease.sample.json",
+    "demo:lease-rent": "tsx src/demo/runner.ts examples/lease-rent.sample.json",
+    "demo:capacity-increase": "tsx src/demo/runner.ts examples/capacity-increase.sample.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "exceljs": "^4.4.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

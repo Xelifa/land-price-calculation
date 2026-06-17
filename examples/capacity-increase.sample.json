@@ -1,0 +1,83 @@
+{
+  "calculationType": "capacity-increase",
+  "input": {
+    "parcelBefore": {
+      "projectName": "示例-M0配套商业扩容",
+      "parcelId": "CAP-001",
+      "landArea": 10000,
+      "supplyMethod": "招拍挂",
+      "calculationType": "变更补缴",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "普通项目",
+      "totalGfa": 20000
+    },
+    "parcelAfter": {
+      "projectName": "示例-M0配套商业扩容",
+      "parcelId": "CAP-001",
+      "landArea": 10000,
+      "supplyMethod": "招拍挂",
+      "calculationType": "变更补缴",
+      "calculationDate": "2026-06-17",
+      "mainLandUse": "工业",
+      "projectType": "普通项目",
+      "totalGfa": 23000,
+      "mainIndustrialLandType": "M0"
+    },
+    "prices": {
+      "industrial": 3000,
+      "commercial": 30000,
+      "office": 10000,
+      "priceSource": "示例数据",
+      "priceDate": "2026-06-17"
+    },
+    "itemsBefore": [
+      {
+        "id": "factory-1",
+        "buildingType": "厂房",
+        "gfa": 20000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      }
+    ],
+    "itemsAfter": [
+      {
+        "id": "factory-1",
+        "buildingType": "厂房",
+        "gfa": 20000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false
+      },
+      {
+        "id": "shop-cap",
+        "buildingType": "商业",
+        "gfa": 2000,
+        "landTermYears": 40,
+        "propertyCondition": "允许分割转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false,
+        "commercialFloor": "首层商业",
+        "isCapacityIncrease": true,
+        "isSupportingFacility": true,
+        "supportingFacilityType": "配套商业"
+      },
+      {
+        "id": "support-cap",
+        "buildingType": "厂房",
+        "gfa": 1000,
+        "landTermYears": 30,
+        "propertyCondition": "不得转让",
+        "isGovernmentOwned": false,
+        "isUnderground": false,
+        "isCapacityIncrease": true,
+        "isSupportingFacility": true,
+        "supportingFacilityType": "相应辅助设施"
+      }
+    ],
+    "mainIndustrialLandType": "M0"
+  }
+}
