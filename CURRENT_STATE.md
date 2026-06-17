@@ -21,6 +21,7 @@
     - `adapters/runFile.ts` — 浏览器侧桥接：分发到既有 `parseDemoJson` / `parseNewSupplyCsv` / `parseNewSupplyXlsx` + 7 个计算函数；零规则复制。
     - `adapters/downloadExport.ts` — 浏览器侧桥接：复用既有 `format*Result` / `formatItemResultsCsv` / `formatChangePremiumCsv` / `formatBatchCsv` / `formatItemResultsXlsx`，外加 `URL.createObjectURL` 触发下载。
   - 新增 npm scripts：`dev:web`（`vite`）、`build:web`（`vite build`）。
+  - 新增 `docs/WEBUI_USAGE.md`（启动、上传、4 个示例测试、结果标签页、下载、故障排除）+ `README.md` WebUI 章节。
 - 验收：`npm run build` clean；`npm test` 18 文件 304 用例全过；`npm run build:web` 成功（`dist-web/index.html` + 单一 chunk ~2 MB / gzip ~600 KB，含 AntD + react + exceljs；体积优化为下一轮待办）。
 - `MarketPriceSet` 官方来源元数据字段（marketPriceSource / marketPriceYear / valuationDate / effectiveDate / standardParcelCode / benchmarkZoneCode / officialQueryUrl / priceSourceRemark）已在 `src/types/market-price.ts` 定义，Markdown 导出（84–91 行）、xlsx 导出（59–66 行）、运行时校验（843–899 行）全部接入。
 - **v0.1 收尾**：修复 `validate.ts` info 级消息误判为 blocking 的 bug（`errors.length === 0` → `hasBlockingErrors()`），304 测试全部通过；新增 `RELEASE_NOTES.md`。

@@ -63,6 +63,23 @@ See [MODULE_MATRIX.md](docs/MODULE_MATRIX.md) for the full status table. In shor
 
 For end-to-end usage walkthroughs see [USAGE_GUIDE.md](docs/USAGE_GUIDE.md).
 
+## WebUI (v0.2 MVP)
+
+A minimal React + Vite + Ant Design file-based UI is also available. The WebUI
+loads `.json` / `.csv` / `.xlsx` files in the browser, runs the same core
+engine, and shows results + Markdown / CSV / xlsx downloads.
+
+```bash
+npm install
+npm run dev:web        # opens http://localhost:5173/
+npm run build:web      # production build → dist-web/
+```
+
+See [WEBUI_USAGE.md](docs/WEBUI_USAGE.md) for the full walkthrough: uploading
+files, testing the four sample files, reading result tabs, and downloading
+outputs. The CLI runners and the WebUI share the same core engine — no
+calculation rules are duplicated.
+
 ## Project layout (low-token workflow)
 
 Per `PROJECT_INDEX.md`, each development round reads at most:
