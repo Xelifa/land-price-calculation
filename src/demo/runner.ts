@@ -38,7 +38,8 @@ import {
 import { formatItemResultsCsv } from "../export/csv.js";
 import { formatItemResultsXlsx } from "../export/xlsx.js";
 
-import { DemoInputError, loadDemoFile } from "./input.js";
+import { DemoInputError } from "./input.js";
+import { loadDemoFile } from "./load-node.js";
 import {
   validateDemoFile,
   type BatchItemResult,

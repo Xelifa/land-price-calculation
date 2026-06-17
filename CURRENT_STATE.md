@@ -2,7 +2,28 @@
 
 ## 当前阶段
 
-**Internal usable MVP（no-WebUI core engine）已完成。** 文档化收尾：所有已完成模块均有 CLI 演示脚本、示例 JSON / CSV / xlsx、以及完整的用户文档（README、USAGE_GUIDE、MODULE_MATRIX、KNOWN_LIMITATIONS、examples/README）。
+**v0.2 minimal WebUI File-Based MVP 已完成（基于 v0.1 no-WebUI 核心引擎）。** 在不改动核心计算规则的前提下，新增 React + Vite + Ant Design 文件上传 WebUI：上传 .json / .csv / .xlsx → 调用既有解析器 / 校验器 / 计算引擎 → 展示汇总、校验消息、市场价来源、分项表、系数链、Markdown 预览；并支持 Markdown / CSV / xlsx 下载。核心 tsc build 与 304 个 vitest 用例继续全部通过；`npm run build:web`（Vite）成功生成 `dist-web/`。
+
+按本轮任务要求：
+- 核心引擎零改动（仅一处：`src/demo/input.ts` 把 `loadDemoFile` 拆到 `src/demo/load-node.ts`，以避免 Web bundle 引入 `node:fs`；CLI / vitest / 测试 barrel re-export 不变）。
+- 仅实现文件上传 + 引擎执行路径；不实现手动表单、地图、登录、数据库、留用土地、城市更新、历史遗留模块；不抓取 / 不调用官方查询网站。
+
+## 已完成
+
+- **本轮新增（v0.2 WebUI File-Based MVP）**：
+  - 新增依赖：`react@18.3.1`、`react-dom@18.3.1`、`@types/react`、`@types/react-dom`、`@vitejs/plugin-react@4.3.4`、`antd@5.21.6`（devDependencies）；Vite 5 已通过 vitest 间接存在。
+  - 新增 `index.html`、`vite.config.ts`、`tsconfig.web.json`；`tsconfig.json` 显式排除 `src/ui/**` 以保留核心 `npm run build`。
+  - 新增 `src/ui/`：
+    - `main.tsx` — React entry，`createRoot` + StrictMode。
+    - `App.tsx` — 顶层布局（AntD `Layout`），按计算类型分发渲染。
+    - `components/FileUpload.tsx` — AntD `Upload.Dragger`，支持 .json / .csv / .xlsx；附带"加载内置示例"按钮用于冒烟测试。
+    - `components/ResultView.tsx` — 展示计算类型 chip、汇总（总地价 / 应补缴地价 / 应付费用 / 年租金 / 计价面积 / 楼面地价）、校验消息（error/warning/info 三类 Tabs）、市场价格来源元数据、分项表、系数链表、Markdown 预览（可复制）；导出按钮来自 `availableExports()`。
+    - `adapters/runFile.ts` — 浏览器侧桥接：分发到既有 `parseDemoJson` / `parseNewSupplyCsv` / `parseNewSupplyXlsx` + 7 个计算函数；零规则复制。
+    - `adapters/downloadExport.ts` — 浏览器侧桥接：复用既有 `format*Result` / `formatItemResultsCsv` / `formatChangePremiumCsv` / `formatBatchCsv` / `formatItemResultsXlsx`，外加 `URL.createObjectURL` 触发下载。
+  - 新增 npm scripts：`dev:web`（`vite`）、`build:web`（`vite build`）。
+- 验收：`npm run build` clean；`npm test` 18 文件 304 用例全过；`npm run build:web` 成功（`dist-web/index.html` + 单一 chunk ~2 MB / gzip ~600 KB，含 AntD + react + exceljs；体积优化为下一轮待办）。
+- `MarketPriceSet` 官方来源元数据字段（marketPriceSource / marketPriceYear / valuationDate / effectiveDate / standardParcelCode / benchmarkZoneCode / officialQueryUrl / priceSourceRemark）已在 `src/types/market-price.ts` 定义，Markdown 导出（84–91 行）、xlsx 导出（59–66 行）、运行时校验（843–899 行）全部接入。
+- **v0.1 收尾**：修复 `validate.ts` info 级消息误判为 blocking 的 bug（`errors.length === 0` → `hasBlockingErrors()`），304 测试全部通过；新增 `RELEASE_NOTES.md`。
 
 按 `.claude/commands/continue-to-mvp.md` 的目标清单与本轮用户要求（仅文档化收尾）：
 1. 临时用地使用费 / 短期租赁 — ✓

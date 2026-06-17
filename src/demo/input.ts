@@ -19,8 +19,6 @@
 //                            or change-premium), validated
 //                            independently
 
-import { readFileSync } from "node:fs";
-
 import type { ChangePremiumInput } from "../types/change-premium.js";
 import type { BuildingItem } from "../types/building-item.js";
 import type { MarketPriceSet } from "../types/market-price.js";
@@ -118,17 +116,6 @@ export class DemoInputError extends Error {
     super(message);
     this.name = "DemoInputError";
   }
-}
-
-export function loadDemoFile(path: string): DemoFile {
-  let raw: string;
-  try {
-    raw = readFileSync(path, "utf8");
-  } catch (err) {
-    const reason = err instanceof Error ? err.message : String(err);
-    throw new DemoInputError(`无法读取示例文件 ${path}: ${reason}`);
-  }
-  return parseDemoJson(raw, path);
 }
 
 export function parseDemoJson(raw: string, source: string = "<json>"): DemoFile {

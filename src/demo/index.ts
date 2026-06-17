@@ -1,7 +1,6 @@
 // Public re-exports for the demo runner layer.
 
 export {
-  loadDemoFile,
   parseDemoJson,
   DemoInputError,
   type DemoCalculationType,
@@ -15,6 +14,11 @@ export {
   type DemoBatchFile,
   type DemoBatchItem,
 } from "./input.js";
+
+// Node-only file loader: NOT re-exported from the top-level barrel
+// to keep browser bundles free of `node:fs`. Node consumers should
+// import directly from `./load-node.js`.
+export { loadDemoFile } from "./load-node.js";
 
 export {
   validateDemoFile,
