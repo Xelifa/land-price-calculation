@@ -11,6 +11,7 @@ import { InboxOutlined } from "@ant-design/icons";
 import type { UploadProps } from "antd";
 
 import { runFile, type RunFileOutput } from "../adapters/runFile.js";
+import { UploadFormatHelp } from "./UploadFormatHelp.js";
 
 const { Dragger } = Upload;
 
@@ -71,6 +72,9 @@ export function FileUpload({ onResult, disabled }: FileUploadProps): JSX.Element
           不会上传到任何服务器。
         </p>
       </Dragger>
+      <div style={{ marginTop: 8 }}>
+        <UploadFormatHelp />
+      </div>
       {busy && (
         <Alert
           type="info"

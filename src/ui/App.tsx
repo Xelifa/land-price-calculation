@@ -1,20 +1,22 @@
 // Top-level App component for the WebUI MVP.
 //
-// Two navigation entries (file upload + manual entry), each with its
-// own state. Manual entry reuses the existing `ResultView` for the
-// result display.
+// v0.3.2: Manual calculation is the default and primary workflow.
+// File import is preserved as a collapsible "高级导入" panel below
+// the manual form so existing adapters and the help popup remain
+// usable without crowding the main flow.
 
 import React, { useState } from "react";
 import {
+  Alert,
+  Collapse,
   ConfigProvider,
   Layout,
-  Menu,
   Space,
   Typography,
   theme,
 } from "antd";
+import { FileTextOutlined } from "@ant-design/icons";
 import zhCN from "antd/locale/zh_CN";
-import type { MenuProps } from "antd";
 
 import { FileUpload } from "./components/FileUpload.js";
 import { ManualEntryPage } from "./components/ManualEntryPage.js";
@@ -25,26 +27,15 @@ import type { RunFileOutput } from "./adapters/runFile.js";
 const { Header, Content, Footer } = Layout;
 const { Title, Paragraph } = Typography;
 
-type PageKey = "file" | "manual";
-
-interface FileState {
-  readonly output: RunFileOutput | null;
-  readonly fileName: string;
-  readonly inlineMarkdown: string;
-}
-
 export function App(): JSX.Element {
-  const [page, setPage] = useState<PageKey>("file");
-  const [fileState, setFileState] = useState<FileState>({
-    output: null,
-    fileName: "",
-    inlineMarkdown: "",
-  });
-
-  const items: MenuProps["items"] = [
-    { key: "file", label: "文件测算" },
-    { key: "manual", label: "手动测算" },
-  ];
+  // File-import state lives here so the advanced-import panel can
+  // render the imported result via the existing ResultView. The
+  // manual page is the primary flow and is rendered unconditionally.
+  const [imported, setImported] = useState<{
+    output: RunFileOutput;
+    fileName: string;
+    markdown: string;
+  } | null>(null);
 
   return (
     <ConfigProvider
@@ -60,44 +51,60 @@ export function App(): JSX.Element {
             background: "#fff",
             paddingInline: 24,
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
+            justifyContent: "center",
           }}
         >
-          <div style={{ flex: 1 }}>
-            <Title level={3} style={{ margin: 0 }}>
-              深圳市地价测算可视化工具
-            </Title>
-            <Paragraph type="secondary" style={{ margin: 0, fontSize: 12 }}>
-              WebUI MVP · 文件驱动 + 手动测算 · 核心引擎 v0.1
-            </Paragraph>
-          </div>
-          <Menu
-            mode="horizontal"
-            selectedKeys={[page]}
-            onClick={(e) => setPage(e.key as PageKey)}
-            items={items}
-          />
+          <Title level={3} style={{ margin: 0 }}>
+            深圳市地价测算可视化工具
+          </Title>
+          <Paragraph type="secondary" style={{ margin: 0, fontSize: 12 }}>
+            直接在下方表格中填写宗地与建筑面积分项信息，点击「执行测算」即可得到地价结果。
+          </Paragraph>
         </Header>
         <Content style={{ padding: 24 }}>
           <Space direction="vertical" size={24} style={{ width: "100%" }}>
-            {page === "file" && (
-              <>
-                <FileUpload
-                  onResult={async (out, fileName) => {
-                    const md = buildInlineMarkdown(out);
-                    setFileState({ output: out, fileName, inlineMarkdown: md });
-                  }}
-                />
-                {fileState.output && (
-                  <ResultView
-                    result={fileState.output.result}
-                    sourceFileName={fileState.fileName}
-                    inlineMarkdown={fileState.inlineMarkdown}
-                  />
-                )}
-              </>
-            )}
-            {page === "manual" && <ManualEntryPage onResult={undefined} />}
+            <Alert
+              type="info"
+              showIcon
+              message="默认流程：在表格中填写后点击「执行测算」"
+              description="按顺序填写宗地基础信息、市场价格、（可选）来源说明与建筑面积分项；新增 / 删除 / 编辑分项均支持。校验消息会出现在结果区。"
+            />
+            <ManualEntryPage />
+            <Collapse
+              ghost
+              items={[
+                {
+                  key: "advanced-import",
+                  label: (
+                    <Space>
+                      <FileTextOutlined />
+                      <span>高级导入：从 .json / .csv / .xlsx 文件导入</span>
+                    </Space>
+                  ),
+                  children: (
+                    <Space direction="vertical" size={8} style={{ width: "100%" }}>
+                      <Paragraph type="secondary" style={{ marginBottom: 0 }}>
+                        仅在批量导入已有测算数据时使用。上传文件后会在本区域显示测算结果与下载按钮，不会回到手动测算表单。
+                      </Paragraph>
+                      <FileUpload
+                        onResult={(out, fileName) => {
+                          const md = buildInlineMarkdown(out);
+                          setImported({ output: out, fileName, markdown: md });
+                        }}
+                      />
+                      {imported && (
+                        <ResultView
+                          result={imported.output.result}
+                          sourceFileName={imported.fileName}
+                          inlineMarkdown={imported.markdown}
+                        />
+                      )}
+                    </Space>
+                  ),
+                },
+              ]}
+            />
           </Space>
         </Content>
         <Footer style={{ textAlign: "center", fontSize: 12 }}>

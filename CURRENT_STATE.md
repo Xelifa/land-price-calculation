@@ -2,10 +2,18 @@
 
 ## 当前阶段
 
-**v0.3 manual-entry WebUI MVP 已完成（基于 v0.1 no-WebUI 核心引擎）。** 在保留 v0.2 文件上传 WebUI 的前提下，新增「手动测算」导航条目与 `ManualEntryPage`：宗地基础信息 / 市场价格 / 市场价来源元数据 / 可增删改的建筑分项表 / 执行测算。点「执行测算」时表单组装的 `DemoNewSupplyFile` 直接调用既有 `calculateNewSupplyLandPrice`；结果页复用 v0.2 的 `ResultView`（汇总 / 校验 / 市场价来源 / 分项表 / 系数链 / Markdown 预览 / 下载）。核心计算规则零改动；既有 304 个 vitest 用例继续全过；`npm run build:web` 成功。
+**v0.3.2 WebUI 简化（基于 v0.1 no-WebUI 核心引擎）。** 反馈：原"文件测算"页过于复杂。本轮把"手动测算"提为默认 / 首要工作流：去掉顶部 `Menu` 导航与"文件测算"标签，主体直接呈现 `ManualEntryPage`；上传文件路径保留在底部 `Collapse` 折叠面板「高级导入：从 .json / .csv / .xlsx 文件导入」内，展开后仍调用既有 `FileUpload` + `ResultView`（不回到手动表单）。核心计算规则 / 解析器 / 校验器零改动；CLI 演示与适配器保留；既有 304 个 vitest 用例继续全过；`npm run build:web` 成功。
 
 ## 已完成
 
+- **本轮新增（v0.3.2 UI 简化）**：
+  - [src/ui/App.tsx](src/ui/App.tsx) 移除顶部 `Menu` 导航（"文件测算"/"手动测算"两标签），改为单一页面流：信息条 + `ManualEntryPage` + `Collapse` 折叠面板。
+  - `Collapse` 标题：「高级导入：从 .json / .csv / .xlsx 文件导入」，前缀 `FileTextOutlined` 图标；展开后内嵌 `FileUpload` + `ResultView`，上传结果只显示在折叠面板内，不影响主表单状态。
+  - Header 副标题更新为「直接在下方表格中填写宗地与建筑面积分项信息，点击『执行测算』即可得到地价结果」。
+  - 上传格式帮助弹窗（`UploadFormatHelp`）保持原样，保留在 `FileUpload` 内。
+- **本轮新增（v0.3.1 上传格式帮助弹窗）**：
+  - 新增 `src/ui/components/UploadFormatHelp.tsx`：AntD `Drawer` + `Button`（question-mark icon，标签"查看上传格式要求"），按要求覆盖：3 种格式 / JSON 顶层 / CSV/xlsx 三段 / parcel 8 必填字段 / prices 8 价格字段 / items 7 必填 + 4 条件字段 / 8 个来源元数据字段 / examples 模板指引。
+  - 在 [src/ui/components/FileUpload.tsx](src/ui/components/FileUpload.tsx) 上传区下方挂入帮助入口（`<UploadFormatHelp />`），不改动既有上传行为。
 - **本轮新增（v0.3 manual-entry WebUI MVP）**：
   - 新增 `src/ui/components/ManualEntryPage.tsx`：
     - 4 张表单卡片（宗地基础信息 / 市场价格 / 来源元数据 / 建筑面积分项）。
